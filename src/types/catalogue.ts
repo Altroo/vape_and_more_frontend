@@ -1,6 +1,6 @@
 import type { LanguageCode } from '@/data/translations';
 
-export type CatalogueBrand = 'adalya' | 'al-fakher-8k';
+export type CatalogueBrand = 'adalya' | 'al-fakher-8k' | 'al-fakher-25k';
 
 export type CatalogueProduct = {
 	id: string;

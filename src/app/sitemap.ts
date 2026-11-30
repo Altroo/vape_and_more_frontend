@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { catalogues } from '@/data/catalogue';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,7 +23,7 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
 			changeFrequency: 'weekly',
 			priority: 0.8,
 		},
-		...['/catalogue/adalya', '/catalogue/al-fakher-8k'].map((path) => ({
+		...Object.values(catalogues).map(({ path }) => ({
 			url: toUrl(path),
 			lastModified,
 			changeFrequency: 'weekly' as const,
