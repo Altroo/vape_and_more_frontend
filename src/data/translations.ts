@@ -22,7 +22,6 @@ export const translations = {
 			brands: 'Nos Marques',
 			shops: 'Notre Boutique',
 			catalog: 'Catalogue',
-			promo: 'Promotion',
 			contact: 'Contactez-nous',
 		},
 		tickerAge: 'PRODUITS RÉSERVÉS AUX +18',
@@ -73,11 +72,6 @@ export const translations = {
 			hours: 'Horaires',
 			current: 'Ouverte',
 			comingSoon: 'À venir',
-		},
-		promo: {
-			kicker: 'Offres limitées',
-			title: 'AF 15K',
-			intro: 'Choisissez votre saveur et profitez de l’offre.',
 		},
 		catalog: {
 			kicker: 'Catalogue',
@@ -150,7 +144,6 @@ export const translations = {
 			brands: 'علاماتنا التجارية',
 			shops: 'متجرنا',
 			catalog: 'منتجاتنا',
-			promo: 'العروض',
 			contact: 'تواصل معنا',
 		},
 		tickerAge: 'المنتجات مخصصة للبالغين بعمر 18 عاماً فأكثر',
@@ -197,11 +190,6 @@ export const translations = {
 			hours: 'ساعات العمل',
 			current: 'مفتوح',
 			comingSoon: 'قريبا',
-		},
-		promo: {
-			kicker: 'عروض لفترة محدودة',
-			title: 'AF 15K',
-			intro: 'اختر نكهتك المفضلة واستفد من العرض.',
 		},
 		catalog: {
 			kicker: 'منتجاتنا',
@@ -274,7 +262,6 @@ export const translations = {
 			brands: 'Brands',
 			shops: 'Store',
 			catalog: 'Catalog',
-			promo: 'Promotions',
 			contact: 'Contact',
 		},
 		tickerAge: '+18 PRODUCTS ONLY',
@@ -323,11 +310,6 @@ export const translations = {
 			hours: 'Hours',
 			current: 'Open',
 			comingSoon: 'Coming soon',
-		},
-		promo: {
-			kicker: 'Limited offers',
-			title: 'AF 15K',
-			intro: 'Choose your flavour and enjoy the offer.',
 		},
 		catalog: {
 			kicker: 'Catalog',
@@ -400,7 +382,6 @@ export const translations = {
 			brands: 'Marcas',
 			shops: 'Tienda',
 			catalog: 'Catálogo',
-			promo: 'Promociones',
 			contact: 'Contacto',
 		},
 		tickerAge: 'PRODUCTOS SOLO PARA +18',
@@ -450,11 +431,6 @@ export const translations = {
 			hours: 'Horario',
 			current: 'Abierta',
 			comingSoon: 'Próximamente',
-		},
-		promo: {
-			kicker: 'Ofertas limitadas',
-			title: 'AF 15K',
-			intro: 'Elige tu sabor y disfruta de la oferta.',
 		},
 		catalog: {
 			kicker: 'Catálogo',

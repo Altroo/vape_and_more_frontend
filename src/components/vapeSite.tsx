@@ -11,14 +11,11 @@ import {
 	instagramUrl,
 	footerCopy,
 	imagePathAliases,
-	af15kFlavours,
-	af15kCopy,
 } from '@/data/rawData';
-import type { Af15kFamily, Af15kFlavour, Brand, Shop, SiteContent, VapeSiteProps } from '@/types/site';
+import type { Brand, Shop, SiteContent, VapeSiteProps } from '@/types/site';
 import { ProductCatalogue } from '@/components/productCatalogue';
 import { CatalogueOverview } from '@/components/catalogueOverview';
 import { BlackFridayCountdown } from '@/components/blackFridayCountdown';
-import { WhatsAppOrderButton } from '@/components/whatsAppOrderButton';
 import { waHref } from '@/utils/whatsapp';
 import discountStyles from './heroDiscountRibbons.module.css';
 
@@ -175,11 +172,6 @@ const Header = ({
 				<li>
 					<a href="/catalogue" aria-current={catalogOnly ? 'page' : undefined} onClick={closeMenu}>
 						{t.nav.catalog}
-					</a>
-				</li>
-				<li>
-					<a href={homeAnchor('promotion', catalogOnly)} onClick={closeMenu}>
-						{t.nav.promo}
 					</a>
 				</li>
 				<li>
@@ -414,100 +406,6 @@ const Shops = ({ shops, language, t }: { shops: Shop[]; language: LanguageCode; 
 	</section>
 );
 
-const Af15kOffer = ({ language, phone }: { language: LanguageCode; phone: string }) => {
-	const copy = af15kCopy[language];
-	const [activeFamily, setActiveFamily] = useState<Af15kFamily | 'all'>('all');
-	const [selectedFlavour, setSelectedFlavour] = useState<Af15kFlavour>(af15kFlavours[0].name);
-	const visibleFlavours =
-		activeFamily === 'all' ? af15kFlavours : af15kFlavours.filter((flavour) => flavour.family === activeFamily);
-	const families = Array.from(new Set(af15kFlavours.map((flavour) => flavour.family)));
-	const message = copy.message.replace('{flavour}', selectedFlavour);
-
-	const changeFamily = (nextFamily: Af15kFamily | 'all') => {
-		setActiveFamily(nextFamily);
-		const firstVisible =
-			nextFamily === 'all' ? af15kFlavours[0] : af15kFlavours.find((flavour) => flavour.family === nextFamily);
-		if (firstVisible) setSelectedFlavour(firstVisible.name);
-	};
-
-	return (
-		<section className="promo-packs af15k-offer reveal visible" id="promotion" aria-labelledby="af15k-title">
-			<header className="af15k-heading">
-				<div className="section-kicker">{copy.kicker}</div>
-				<h2 id="af15k-title">
-					<bdi dir="ltr">Al Fakher Crown Bar</bdi>
-				</h2>
-				<p className="promo-intro">{copy.subtitle}</p>
-			</header>
-			<div className="af15k-card">
-				<div className="af15k-product-panel">
-					<p className="af15k-limited-badge">{copy.badge}</p>
-					<Image
-						className="af15k-vapes"
-						src="/assets/promos/af15k-vapes.webp"
-						alt="Al Fakher AF 15K"
-						loading="lazy"
-						width={1312}
-						height={1199}
-					/>
-					<span className="af15k-shine" aria-hidden="true" />
-					<p className="af15k-image-note">{copy.imageNote}</p>
-				</div>
-
-				<div className="af15k-details">
-					<h3>{copy.product}</h3>
-					<p className="af15k-product-choice">{copy.choice}</p>
-					<label className="af15k-field-label" htmlFor="af15k-flavour-family">
-						{copy.fieldLabel}
-					</label>
-					<div className="af15k-select-wrap">
-						<select
-							id="af15k-flavour-family"
-							className="af15k-flavour-select"
-							value={activeFamily}
-							onChange={(event) => changeFamily(event.target.value as Af15kFamily | 'all')}
-						>
-							<option value="all">{copy.all}</option>
-							{families.map((family) => (
-								<option value={family} key={family}>
-									{copy.families[family]}
-								</option>
-							))}
-						</select>
-					</div>
-					<ul className="af15k-flavour-list" aria-live="polite">
-						{visibleFlavours.map((flavour) => {
-							const flavourIndex = af15kFlavours.indexOf(flavour);
-							const backgroundPosition = `${(flavourIndex % 6) * 20}% ${Math.floor(flavourIndex / 6) * 50}%`;
-							return (
-								<li key={flavour.name}>
-									<button
-										className={`af15k-flavour-item${flavour.name === selectedFlavour ? ' is-selected' : ''}`}
-										type="button"
-										onClick={() => setSelectedFlavour(flavour.name)}
-									>
-										<span className="af15k-fruit-photo" style={{ backgroundPosition }} aria-hidden="true" />
-										<span className="af15k-flavour-name">
-											<bdi dir="ltr">{flavour.name}</bdi>
-										</span>
-										<span className="af15k-stock">{copy.available}</span>
-									</button>
-								</li>
-							);
-						})}
-					</ul>
-					<div className="af15k-price">
-						<del dir="ltr">230 DH</del>
-						<strong dir="ltr">200 DH</strong>
-					</div>
-					<WhatsAppOrderButton phone={phone} message={message} label={copy.order} />
-				</div>
-			</div>
-			<p className="af15k-footnote">{copy.footnote}</p>
-		</section>
-	);
-};
-
 const Contact = ({ siteContent, t }: { siteContent: SiteContent; t: TranslationTree }) => (
 	<section className="social-section contact-section reveal visible" id="contact">
 		<div className="section-label">{t.contact.kicker}</div>
@@ -627,7 +525,6 @@ const Footer = ({
 						<a href={homeAnchor('nos-marques', catalogOnly)}>{t.nav.brands}</a>
 						<a href={homeAnchor('boutiques', catalogOnly)}>{t.nav.shops}</a>
 						<a href="/catalogue">{t.nav.catalog}</a>
-						<a href={homeAnchor('promotion', catalogOnly)}>{footer.promotions}</a>
 						<a href={homeAnchor('contact', catalogOnly)}>{footer.contact}</a>
 					</div>
 					<div className="footer-col">
@@ -755,7 +652,6 @@ export const VapeSite = ({ siteContent, catalogOnly = false, catalogueBrand }: V
 						<About t={t} />
 						<Brands brands={visibleBrands} language={language} t={t} />
 						<Shops shops={siteContent.shops} language={language} t={t} />
-						<Af15kOffer language={language} phone={siteContent.phone} />
 						<Contact siteContent={siteContent} t={t} />
 						<CatalogFab t={t} />
 					</>
