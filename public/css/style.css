@@ -4249,7 +4249,7 @@ body.is-rtl .hero-photo .hero-photo-slide{
 #accueil.hero-photo{
   --discount-ribbon-height:clamp(32px,3.8vw,52px);
   padding-top:clamp(3rem,5vw,4.5rem) !important;
-  padding-bottom:calc(var(--discount-ribbon-height) + 1.25rem) !important;
+  padding-bottom:1.25rem !important;
 }
 
 .hero-photo .hero-kicker{
@@ -4452,7 +4452,6 @@ body.is-rtl .hero-aurora-button::after{
   }
   #accueil.hero-photo{
     padding-top:3.5rem !important;
-    padding-bottom:calc(var(--discount-ribbon-height) + 1.25rem) !important;
   }
   .hero-aurora-button{
     width:100%;
@@ -4477,7 +4476,6 @@ body.is-rtl .hero-aurora-button::after{
 @media(min-width:901px) and (max-height:860px){
   #accueil.hero-photo{
     padding-top:clamp(2rem,7vh,3.5rem) !important;
-    padding-bottom:calc(var(--discount-ribbon-height) + 1.25rem) !important;
   }
   .hero-photo .hero-kicker{
     margin-bottom:clamp(1rem,3.5vh,1.75rem) !important;

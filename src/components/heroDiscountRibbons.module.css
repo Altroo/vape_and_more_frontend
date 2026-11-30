@@ -8,6 +8,9 @@
 
 .ribbon {
 	position: absolute;
+	top: 24px;
+	right: -96px;
+	width: clamp(360px, 46vw, 760px);
 	display: flex;
 	align-items: center;
 	overflow: hidden;
@@ -15,33 +18,16 @@
 	background: #bf0426;
 	color: #fff;
 	direction: ltr;
-}
-
-.top {
-	top: 24px;
-	right: -96px;
-	width: clamp(360px, 46vw, 760px);
 	transform: rotate(28deg);
 	transform-origin: 75% 50%;
-}
-
-.bottom {
-	right: 0;
-	bottom: 0;
-	left: 0;
 }
 
 .track {
 	display: flex;
 	flex-shrink: 0;
 	width: max-content;
-	animation: scroll 28s linear infinite;
+	animation: scroll 22s linear infinite reverse;
 	will-change: transform;
-}
-
-.top .track {
-	animation-direction: reverse;
-	animation-duration: 22s;
 }
 
 .group {
@@ -63,6 +49,7 @@
 	font-weight: 800;
 	line-height: 0.95;
 	text-align: center;
+	text-transform: uppercase;
 	white-space: nowrap;
 }
 
@@ -71,7 +58,7 @@
 	font-weight: inherit;
 }
 
-:global(body.is-rtl) .top {
+:global(body.is-rtl) .ribbon {
 	right: auto;
 	left: -96px;
 	transform: rotate(-28deg);
@@ -84,8 +71,8 @@
 }
 
 @media (max-width: 900px) {
-	.top,
-	:global(body.is-rtl) .top {
+	.ribbon,
+	:global(body.is-rtl) .ribbon {
 		top: 0;
 		right: 0;
 		left: 0;

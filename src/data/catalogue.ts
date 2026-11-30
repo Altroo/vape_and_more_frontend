@@ -10,6 +10,7 @@ type CatalogueDefinition = {
 	imageDirectory: string;
 	products: CatalogueProduct[];
 	price: CataloguePrice;
+	newYearPrice?: CataloguePrice;
 };
 
 export const catalogues = {
@@ -25,7 +26,8 @@ export const catalogues = {
 		path: '/catalogue/al-fakher-8k',
 		imageDirectory: 'al-fakher-8k',
 		products: alFakherProducts,
-		price: { current: '100 MAD', original: '180 MAD', discountPercent: 45 },
+		price: { current: '180 MAD' },
+		newYearPrice: { current: '120 MAD', original: '180 MAD', discountPercent: 33 },
 	},
 	'al-fakher-15k': {
 		name: 'Al Fakher 15K',

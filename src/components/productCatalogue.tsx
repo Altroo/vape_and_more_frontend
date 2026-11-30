@@ -39,14 +39,17 @@ export const ProductCatalogue = ({
 	language,
 	phone,
 	brand,
+	newYearOfferActive,
 }: {
 	language: LanguageCode;
 	phone: string;
 	brand: CatalogueBrand;
+	newYearOfferActive: boolean;
 }) => {
 	const catalogue = catalogues[brand];
 	const products: CatalogueProduct[] = catalogue.products;
-	const { current, original, discountPercent }: CataloguePrice = catalogue.price;
+	const { current, original, discountPercent }: CataloguePrice =
+		newYearOfferActive && 'newYearPrice' in catalogue ? catalogue.newYearPrice : catalogue.price;
 	const copy = translations[language].catalog;
 	const priceDisplay = (
 		<div className={styles.price} role="group" aria-label={translations[language].common.price}>
@@ -315,7 +318,7 @@ export const ProductCatalogue = ({
 			>
 				<div className={styles.dialogContent}>
 					<button
-						className={brand === 'al-fakher-8k' ? `${styles.close} ${styles.closeWithDiscount}` : styles.close}
+						className={discountPercent ? `${styles.close} ${styles.closeWithDiscount}` : styles.close}
 						type="button"
 						aria-label={copy.close}
 						onClick={closePhoto}
