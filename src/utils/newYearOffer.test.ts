@@ -8,14 +8,16 @@ test('The New Year offer runs from December 1 through all of December 31 in Moro
 	assert.equal(newYearEndsAt - newYearStartsAt, 31 * 24 * 60 * 60 * 1000);
 });
 
-test('the countdown switches from the start date to the end date when the offer begins', () => {
-	assert.deepEqual(getNewYearCountdown(newYearStartsAt - 1), {
+test('the countdown holds at zero until the New Year offer begins', () => {
+	const upcoming = {
 		phase: 'upcoming',
 		days: 0,
 		hours: 0,
 		minutes: 0,
-		seconds: 1,
-	});
+		seconds: 0,
+	};
+	assert.deepEqual(getNewYearCountdown(newYearStartsAt - 6 * 60 * 60 * 1000), upcoming);
+	assert.deepEqual(getNewYearCountdown(newYearStartsAt - 1), upcoming);
 	assert.deepEqual(getNewYearCountdown(newYearStartsAt), {
 		phase: 'active',
 		days: 31,

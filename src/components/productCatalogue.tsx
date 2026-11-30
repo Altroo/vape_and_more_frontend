@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { catalogues } from '@/data/catalogue';
 import { translations, type LanguageCode } from '@/data/translations';
 import type { CatalogueBrand, CataloguePrice, CatalogueProduct } from '@/types/catalogue';
+import type { NewYearOfferPhase } from '@/utils/newYearOffer';
 import { WhatsAppOrderButton } from '@/components/whatsAppOrderButton';
 import { CatalogueNavigation } from '@/components/catalogueNavigation';
 import styles from './catalogue.module.css';
@@ -39,20 +40,21 @@ export const ProductCatalogue = ({
 	language,
 	phone,
 	brand,
-	newYearOfferActive,
+	newYearOfferPhase,
 }: {
 	language: LanguageCode;
 	phone: string;
 	brand: CatalogueBrand;
-	newYearOfferActive: boolean;
+	newYearOfferPhase: NewYearOfferPhase;
 }) => {
 	const catalogue = catalogues[brand];
 	const products: CatalogueProduct[] = catalogue.products;
+	const newYearPrice = 'newYearPrice' in catalogue ? catalogue.newYearPrice : undefined;
 	const { current, original, discountPercent }: CataloguePrice =
-		newYearOfferActive && 'newYearPrice' in catalogue ? catalogue.newYearPrice : catalogue.price;
-	const copy = translations[language].catalog;
+		newYearOfferPhase === 'ended' ? catalogue.price : (newYearPrice ?? catalogue.price);
+	const { catalog: copy, common, hero } = translations[language];
 	const priceDisplay = (
-		<div className={styles.price} role="group" aria-label={translations[language].common.price}>
+		<div className={styles.price} role="group" aria-label={common.price}>
 			{original && (
 				<div className={styles.originalPrice}>
 					<span>{copy.originalPrice}</span>
@@ -62,6 +64,9 @@ export const ProductCatalogue = ({
 			<strong dir="ltr" aria-label={original ? `${copy.promotionalPrice}: ${current}` : undefined}>
 				{current}
 			</strong>
+			{newYearPrice && newYearOfferPhase === 'upcoming' && (
+				<span className={styles.priceSchedule}>{hero.countdown.startsOn}</span>
+			)}
 		</div>
 	);
 	const promotionBadge = discountPercent ? (
@@ -76,7 +81,7 @@ export const ProductCatalogue = ({
 				phone={phone}
 				message={copy.whatsappMessage.replace('{product}', productName)}
 				label={copy.order}
-				ariaLabel={`${translations[language].common.whatsappOrder}: ${productName}`}
+				ariaLabel={`${common.whatsappOrder}: ${productName}`}
 				className={styles.orderButton}
 			/>
 		);

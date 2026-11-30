@@ -273,7 +273,7 @@ const Hero = ({ t, phase }: PromotionProps) => {
 					))}
 				</h1>
 				<p className="hero-desc">{t.hero.description}</p>
-				{phase !== 'ended' && <NewYearCountdown copy={t.hero.countdown} />}
+				{phase !== 'ended' && <NewYearCountdown copy={t.hero.countdown} phase={phase} />}
 				<div className="hero-cta">
 				<a className="hero-aurora-button" href={isOfferActive ? catalogues['al-fakher-8k'].path : '/catalogue'}>
 						<span>{isOfferActive ? t.hero.primaryCta : t.hero.secondaryCta}</span>
@@ -655,7 +655,7 @@ export const VapeSiteClient = ({
 							language={language}
 							phone={siteContent.phone}
 							brand={catalogueBrand}
-								newYearOfferActive={offerPhase === 'active'}
+								newYearOfferPhase={offerPhase}
 						/>
 					) : (
 						<CatalogueOverview language={language} />

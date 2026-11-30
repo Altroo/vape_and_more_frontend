@@ -37,7 +37,7 @@ export const translations = {
 			ribbonDiscount: 'JUSQU’À -34 %',
 			countdown: {
 				title: 'Offre New Year',
-				startsOn: 'Offre du 1er au 31 décembre inclus. Début dans',
+				startsOn: 'Offre du 1er au 31 décembre inclus.',
 				endsIn: 'Offre jusqu’au 31 décembre inclus. Fin dans',
 				days: 'Jours',
 				hours: 'Heures',
@@ -159,7 +159,7 @@ export const translations = {
 			ribbonDiscount: 'خصم يصل إلى 34%',
 			countdown: {
 				title: 'عرض رأس السنة',
-				startsOn: 'العرض من 1 إلى 31 ديسمبر. يبدأ خلال',
+				startsOn: 'العرض من 1 إلى 31 ديسمبر، شاملًا اليوم الأخير.',
 				endsIn: 'العرض مستمر حتى نهاية يوم 31 ديسمبر. ينتهي خلال',
 				days: 'أيام',
 				hours: 'ساعات',
@@ -278,7 +278,7 @@ export const translations = {
 			ribbonDiscount: 'UP TO 34% OFF',
 			countdown: {
 				title: 'New Year Offer',
-				startsOn: 'Offer runs December 1 through 31. Starts in',
+				startsOn: 'Offer runs December 1 through 31.',
 				endsIn: 'Offer runs through December 31. Ends in',
 				days: 'Days',
 				hours: 'Hours',
@@ -400,7 +400,7 @@ export const translations = {
 			ribbonDiscount: 'HASTA UN 34 % DE DESCUENTO',
 			countdown: {
 				title: 'Oferta de Año Nuevo',
-				startsOn: 'Oferta del 1 al 31 de diciembre, ambos incluidos. Empieza en',
+				startsOn: 'Oferta del 1 al 31 de diciembre, ambos incluidos.',
 				endsIn: 'Oferta hasta el 31 de diciembre incluido. Termina en',
 				days: 'Días',
 				hours: 'Horas',

@@ -473,6 +473,12 @@
 	color: #ff4d4f;
 }
 
+.priceSchedule {
+	flex-basis: 100%;
+	color: var(--text-soft);
+	font-size: 11px;
+}
+
 .meta {
 	display: flex;
 	align-items: center;

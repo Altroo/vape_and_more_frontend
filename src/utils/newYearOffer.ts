@@ -11,8 +11,7 @@ export const getCurrentNewYearOfferPhase = () => getNewYearOfferPhase(Date.now()
 
 export const getNewYearCountdown = (now: number) => {
 	const phase = getNewYearOfferPhase(now);
-	const deadline = phase === 'upcoming' ? newYearStartsAt : newYearEndsAt;
-	const remaining = Math.max(0, Math.ceil((deadline - now) / 1000));
+	const remaining = phase === 'active' ? Math.ceil((newYearEndsAt - now) / 1000) : 0;
 	return {
 		phase,
 		days: Math.floor(remaining / 86400),

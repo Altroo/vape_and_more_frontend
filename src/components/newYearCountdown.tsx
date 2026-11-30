@@ -16,22 +16,33 @@ export const useNewYearOfferPhase = (initialPhase: NewYearOfferPhase) =>
 	useSyncExternalStore(subscribeToClock, getCurrentNewYearOfferPhase, () => initialPhase);
 
 type CountdownCopy = (typeof translations)['fr']['hero']['countdown'];
+const timeUnits = ['hours', 'minutes', 'seconds'] as const;
+const activeUnits = ['days', ...timeUnits] as const;
 
-export const NewYearCountdown = ({ copy }: { copy: CountdownCopy }) => {
-	const now = useSyncExternalStore(subscribeToClock, getClockSnapshot, getServerClockSnapshot);
-	if (now === null) return null;
-	const countdown = getNewYearCountdown(now);
-	if (countdown.phase === 'ended') return null;
-	const message = countdown.phase === 'upcoming' ? copy.startsOn : copy.endsIn;
+export const NewYearCountdown = ({
+	copy,
+	phase,
+}: {
+	copy: CountdownCopy;
+	phase: Exclude<NewYearOfferPhase, 'ended'>;
+}) => {
+	const isUpcoming = phase === 'upcoming';
+	const now = useSyncExternalStore(
+		subscribeToClock,
+		isUpcoming ? getServerClockSnapshot : getClockSnapshot,
+		getServerClockSnapshot,
+	);
+	const countdown = now === null ? null : getNewYearCountdown(now);
+	const units = isUpcoming ? timeUnits : activeUnits;
 
 	return (
 		<div className={styles.countdown} role="timer" aria-label={copy.title} aria-live="off">
 			<p className={styles.title}>{copy.title}</p>
-			<p className={styles.message}>{message}</p>
+			<p className={styles.message}>{isUpcoming ? copy.startsOn : copy.endsIn}</p>
 			<div className={styles.units} dir="ltr">
-				{(['days', 'hours', 'minutes', 'seconds'] as const).map((unit) => (
+				{units.map((unit) => (
 					<div className={styles.unit} key={unit}>
-						<strong>{String(countdown[unit]).padStart(2, '0')}</strong>
+						<strong>{countdown ? String(countdown[unit]).padStart(2, '0') : '00'}</strong>
 						<span dir="auto">{copy[unit]}</span>
 					</div>
 				))}
