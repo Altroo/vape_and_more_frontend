@@ -1,4 +1,5 @@
 import { adalyaProducts } from '@/data/adalyaCatalogue';
+import { alFakher15kProducts } from '@/data/alFakher15kCatalogue';
 import { alFakher25kProducts } from '@/data/alFakher25kCatalogue';
 import { alFakherProducts } from '@/data/alFakherCatalogue';
 import type { CatalogueBrand, CatalogueProduct } from '@/types/catalogue';
@@ -22,6 +23,12 @@ export const catalogues = {
 		path: '/catalogue/al-fakher-8k',
 		imageDirectory: 'al-fakher-8k',
 		products: alFakherProducts,
+	},
+	'al-fakher-15k': {
+		name: 'Al Fakher 15K',
+		path: '/catalogue/al-fakher-15k',
+		imageDirectory: 'al-fakher-15k',
+		products: alFakher15kProducts,
 	},
 	'al-fakher-25k': {
 		name: 'Al Fakher 25K',
