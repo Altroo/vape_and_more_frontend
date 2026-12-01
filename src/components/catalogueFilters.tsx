@@ -35,12 +35,12 @@ export const CatalogueFilterButtons = ({
 	onChange: (range: AlphabetRange) => void;
 	label: string;
 	allLabel: string;
-	total: number;
+	total?: number;
 }) => (
 	<div className={styles.filters} role="group" aria-label={label}>
 		<button type="button" aria-pressed={value === 'all'} onClick={() => onChange('all')}>
 			{allLabel}
-			<span>{total}</span>
+			{total !== undefined && <span>{total}</span>}
 		</button>
 		{alphabetFilters.map((filter) => (
 			<button

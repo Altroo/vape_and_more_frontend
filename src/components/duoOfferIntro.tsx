@@ -8,7 +8,7 @@ export const DuoOfferIntro = ({ language, offerPage = false }: { language: Langu
 	const copy = duoCopy[language];
 	const Heading = offerPage ? 'h1' : 'h2';
 	return (
-		<section className={styles.hero} aria-labelledby="duo-title">
+		<header className={styles.hero} aria-labelledby="duo-title">
 			<div>
 				<p className={styles.brand}>
 					<bdi dir="ltr">Al Fakher</bdi>
@@ -20,25 +20,28 @@ export const DuoOfferIntro = ({ language, offerPage = false }: { language: Langu
 						<bdi dir="ltr">{duoPrice}</bdi>
 					</strong>
 				</p>
-				<Link className={styles.action} href={offerPage ? '#duo-flavours' : duoPath}>
-					{copy.choose}
-					<span className={styles.arrow} aria-hidden="true">
-						{offerPage ? '↓' : '→'}
-					</span>
-				</Link>
+				{!offerPage && (
+					<Link className={styles.action} href={duoPath}>
+						{copy.choose}
+						<span className={styles.arrow} aria-hidden="true">
+							→
+						</span>
+					</Link>
+				)}
 			</div>
 			<div className={styles.pair} aria-hidden="true">
 				{['berry-blue', 'watermelon-cherry'].map((id) => (
 					<Image
 						key={id}
 						src={`/assets/catalogue/al-fakher-8k/${id}.webp`}
+						loading={offerPage ? 'eager' : 'lazy'}
 						width={320}
 						height={320}
-						sizes="(max-width: 620px) 24vw, 150px"
+						sizes="(max-width: 620px) 24vw, 180px"
 						alt=""
 					/>
 				))}
 			</div>
-		</section>
+		</header>
 	);
 };
