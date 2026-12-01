@@ -423,7 +423,7 @@
 	line-height: 1.4;
 }
 
-.promotionalPrice {
+.price {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: flex-end;
@@ -463,11 +463,20 @@
 	pointer-events: none;
 }
 
-.promotionalPrice strong {
-	color: #ff4d4f;
+.price strong {
 	font-size: 22px;
 	font-weight: 700;
 	white-space: nowrap;
+}
+
+.price:has(del) strong {
+	color: #ff4d4f;
+}
+
+.priceSchedule {
+	flex-basis: 100%;
+	color: var(--text-soft);
+	font-size: 11px;
 }
 
 .meta {

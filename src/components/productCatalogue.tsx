@@ -4,7 +4,8 @@ import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { catalogues } from '@/data/catalogue';
 import { translations, type LanguageCode } from '@/data/translations';
-import type { CatalogueBrand, CatalogueProduct } from '@/types/catalogue';
+import type { CatalogueBrand, CataloguePrice, CatalogueProduct } from '@/types/catalogue';
+import type { NewYearOfferPhase } from '@/utils/newYearOffer';
 import { WhatsAppOrderButton } from '@/components/whatsAppOrderButton';
 import { CatalogueNavigation } from '@/components/catalogueNavigation';
 import styles from './catalogue.module.css';
@@ -39,32 +40,40 @@ export const ProductCatalogue = ({
 	language,
 	phone,
 	brand,
+	newYearOfferPhase,
 }: {
 	language: LanguageCode;
 	phone: string;
 	brand: CatalogueBrand;
+	newYearOfferPhase: NewYearOfferPhase;
 }) => {
 	const catalogue = catalogues[brand];
 	const products: CatalogueProduct[] = catalogue.products;
-	const copy = translations[language].catalog;
-	const promotionalPrice =
-		brand === 'al-fakher-8k' ? (
-			<div className={styles.promotionalPrice} role="group" aria-label={translations[language].common.price}>
+	const newYearPrice = 'newYearPrice' in catalogue ? catalogue.newYearPrice : undefined;
+	const { current, original, discountPercent }: CataloguePrice =
+		newYearOfferPhase === 'ended' ? catalogue.price : (newYearPrice ?? catalogue.price);
+	const { catalog: copy, common, hero } = translations[language];
+	const priceDisplay = (
+		<div className={styles.price} role="group" aria-label={common.price}>
+			{original && (
 				<div className={styles.originalPrice}>
 					<span>{copy.originalPrice}</span>
-					<del dir="ltr">180 MAD</del>
+					<del dir="ltr">{original}</del>
 				</div>
-				<strong dir="ltr" aria-label={`${copy.promotionalPrice}: 100 MAD`}>
-					100 MAD
-				</strong>
-			</div>
-		) : null;
-	const promotionBadge =
-		brand === 'al-fakher-8k' ? (
-			<span className={styles.discountBadge} dir="ltr">
-				-45 %
-			</span>
-		) : null;
+			)}
+			<strong dir="ltr" aria-label={original ? `${copy.promotionalPrice}: ${current}` : undefined}>
+				{current}
+			</strong>
+			{newYearPrice && newYearOfferPhase === 'upcoming' && (
+				<span className={styles.priceSchedule}>{hero.countdown.startsOn}</span>
+			)}
+		</div>
+	);
+	const promotionBadge = discountPercent ? (
+		<span className={styles.discountBadge} dir="ltr">
+			-{discountPercent} %
+		</span>
+	) : null;
 	const orderButton = (name: string) => {
 		const productName = `${catalogue.name} - ${name}`;
 		return (
@@ -72,7 +81,7 @@ export const ProductCatalogue = ({
 				phone={phone}
 				message={copy.whatsappMessage.replace('{product}', productName)}
 				label={copy.order}
-				ariaLabel={`${translations[language].common.whatsappOrder}: ${productName}`}
+				ariaLabel={`${common.whatsappOrder}: ${productName}`}
 				className={styles.orderButton}
 			/>
 		);
@@ -242,7 +251,7 @@ export const ProductCatalogue = ({
 											{promotionBadge}
 											<span
 												className={
-													brand === 'al-fakher-8k' ? `${styles.number} ${styles.numberWithDiscount}` : styles.number
+													discountPercent ? `${styles.number} ${styles.numberWithDiscount}` : styles.number
 												}
 												aria-hidden="true"
 											>
@@ -260,7 +269,7 @@ export const ProductCatalogue = ({
 												<bdi dir="ltr">{product.name}</bdi>
 											</h3>
 											<p className={styles.description}>{product.descriptions[language]}</p>
-											{promotionalPrice}
+											{priceDisplay}
 											{orderButton(product.name)}
 										</div>
 									</article>
@@ -314,7 +323,7 @@ export const ProductCatalogue = ({
 			>
 				<div className={styles.dialogContent}>
 					<button
-						className={brand === 'al-fakher-8k' ? `${styles.close} ${styles.closeWithDiscount}` : styles.close}
+						className={discountPercent ? `${styles.close} ${styles.closeWithDiscount}` : styles.close}
 						type="button"
 						aria-label={copy.close}
 						onClick={closePhoto}
@@ -340,7 +349,7 @@ export const ProductCatalogue = ({
 							<bdi dir="ltr">{selectedProduct.name}</bdi>
 						</h2>
 						<p className={styles.description}>{selectedProduct.descriptions[language]}</p>
-						{promotionalPrice}
+						{priceDisplay}
 						{orderButton(selectedProduct.name)}
 						<span className={styles.dialogNumber}>
 							<bdi dir="ltr">

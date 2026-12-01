@@ -5,9 +5,11 @@ import test from 'node:test';
 import { catalogues } from './catalogue';
 import { languages } from './translations';
 
-test('catalogues keep 29 Adalya and 28 distinct Al Fakher flavours with translated copy and photos', () => {
+test('catalogues include every flavour with translated copy and a distinct photo', () => {
 	assert.equal(catalogues.adalya.products.length, 29);
 	assert.equal(catalogues['al-fakher-8k'].products.length, 28);
+	assert.equal(catalogues['al-fakher-15k'].products.length, 9);
+	assert.equal(catalogues['al-fakher-25k'].products.length, 8);
 	for (const catalogue of Object.values(catalogues)) {
 		assert.equal(new Set(catalogue.products.map(({ id }) => id)).size, catalogue.products.length);
 		assert.equal(new Set(catalogue.products.map(({ name }) => name)).size, catalogue.products.length);
