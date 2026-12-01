@@ -27,6 +27,7 @@ export const translations = {
 		},
 		tickerAge: 'PRODUITS RÉSERVÉS AUX +18',
 		tickerBlackFriday: "PROFITEZ DE NOS OFFRES BLACK FRIDAY ALLANT JUSQU'À -45% !",
+		tickerDuoOffer: 'Profitez de notre offre duo : deux vapes 8K pour seulement 200 DH !',
 		hero: {
 			eyebrow: 'Vape & More',
 			titleLines: ['Vapez en confiance.', 'Produits authentiques.', 'Conseils experts.'],
@@ -155,6 +156,7 @@ export const translations = {
 		},
 		tickerAge: 'المنتجات مخصصة للبالغين بعمر 18 عاماً فأكثر',
 		tickerBlackFriday: 'استفد من عروض الجمعة السوداء بخصومات تصل إلى 45%!',
+		tickerDuoOffer: 'استفد من عرضنا الثنائي: جهازا فيب 8K مقابل 200 درهم فقط!',
 		hero: {
 			eyebrow: 'Vape & More',
 			titleLines: ['اختر بثقة.', 'منتجات أصلية.', 'نصائح من خبراء.'],
@@ -279,6 +281,7 @@ export const translations = {
 		},
 		tickerAge: '+18 PRODUCTS ONLY',
 		tickerBlackFriday: 'ENJOY OUR BLACK FRIDAY OFFERS WITH UP TO 45% OFF!',
+		tickerDuoOffer: 'Enjoy our duo offer: two 8K vapes for only 200 DH!',
 		hero: {
 			eyebrow: 'Vape & More',
 			titleLines: ['Vape with confidence.', 'Authentic products.', 'Expert advice.'],
@@ -405,6 +408,7 @@ export const translations = {
 		},
 		tickerAge: 'PRODUCTOS SOLO PARA +18',
 		tickerBlackFriday: '¡APROVECHA NUESTRAS OFERTAS DE BLACK FRIDAY CON HASTA UN 45% DE DESCUENTO!',
+		tickerDuoOffer: '¡Aprovecha nuestra oferta dúo: dos vapeadores 8K por solo 200 DH!',
 		hero: {
 			eyebrow: 'Vape & More',
 			titleLines: ['Vapea con confianza.', 'Productos auténticos.', 'Asesoría experta.'],

@@ -1,6 +1,6 @@
 'use client';
 
-import { type SubmitEvent, useEffect, useState, useSyncExternalStore } from 'react';
+import { Fragment, type SubmitEvent, useEffect, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import { languages, translations, type LanguageCode } from '@/data/translations';
 import { catalogues } from '@/data/catalogue';
@@ -211,15 +211,15 @@ const Marquee = ({ t }: { t: TranslationTree }) => (
 		<div className="vm-marquee-track">
 			{[0, 1].map((copy) => (
 				<div className="vm-marquee-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>
-					{[t.tickerAge, t.tickerBlackFriday, t.tickerAge, t.tickerBlackFriday].map((message, index) => (
-						<span
-							key={index}
-							className={message === t.tickerBlackFriday ? 'vm-marquee-promotion' : undefined}
-							dir="auto"
-							aria-hidden={index > 1 ? true : undefined}
-						>
-							{message}
-						</span>
+					{[t.tickerDuoOffer, t.tickerBlackFriday].map((offer, index) => (
+						<Fragment key={offer}>
+							<span dir="auto" aria-hidden={index > 0 ? true : undefined}>
+								{t.tickerAge}
+							</span>
+							<span className="vm-marquee-promotion" dir="auto">
+								{offer}
+							</span>
+						</Fragment>
 					))}
 				</div>
 			))}
