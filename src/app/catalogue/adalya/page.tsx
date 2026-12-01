@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 
 export default async function AdalyaCataloguePage() {
 	const siteContent = await fetchSiteContent();
-	return <VapeSite siteContent={siteContent} catalogOnly catalogueBrand="adalya" />;
+	return <VapeSite siteContent={siteContent} catalogOnly catalogueSection="adalya" />;
 }

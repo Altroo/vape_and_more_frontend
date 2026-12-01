@@ -88,5 +88,5 @@ export type SiteContent = {
 export type VapeSiteProps = {
 	siteContent: SiteContent;
 	catalogOnly?: boolean;
-	catalogueBrand?: CatalogueBrand;
+	catalogueSection?: CatalogueBrand | 'duo-8k';
 };

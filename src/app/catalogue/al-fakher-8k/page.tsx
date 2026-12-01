@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 
 export default async function AlFakherCataloguePage() {
 	const siteContent = await fetchSiteContent();
-	return <VapeSite siteContent={siteContent} catalogOnly catalogueBrand="al-fakher-8k" />;
+	return <VapeSite siteContent={siteContent} catalogOnly catalogueSection="al-fakher-8k" />;
 }

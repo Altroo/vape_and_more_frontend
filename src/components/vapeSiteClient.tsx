@@ -14,6 +14,7 @@ import {
 } from '@/data/rawData';
 import type { Brand, Shop, SiteContent, VapeSiteProps } from '@/types/site';
 import { ProductCatalogue } from '@/components/productCatalogue';
+import { DuoCatalogue } from '@/components/duoCatalogue';
 import { CatalogueOverview } from '@/components/catalogueOverview';
 import { NewYearCountdown, useNewYearOfferPhase } from '@/components/newYearCountdown';
 import { waHref } from '@/utils/whatsapp';
@@ -646,7 +647,7 @@ const Footer = ({
 export const VapeSiteClient = ({
 	siteContent,
 	catalogOnly = false,
-	catalogueBrand,
+	catalogueSection,
 	initialOfferPhase,
 }: VapeSiteProps & { initialOfferPhase: NewYearOfferPhase }) => {
 	const defaultLang = siteContent.defaultLang || 'fr';
@@ -689,13 +690,15 @@ export const VapeSiteClient = ({
 				<Header language={language} t={t} catalogOnly={catalogOnly} onLanguageChange={handleLanguageChange} />
 				<Marquee t={t} phase={offerPhase} />
 				{catalogOnly ? (
-					catalogueBrand ? (
+					catalogueSection === 'duo-8k' ? (
+						<DuoCatalogue language={language} phone={siteContent.phone} />
+					) : catalogueSection ? (
 						<ProductCatalogue
-							key={catalogueBrand}
+							key={catalogueSection}
 							language={language}
 							phone={siteContent.phone}
-							brand={catalogueBrand}
-								newYearOfferPhase={offerPhase}
+							brand={catalogueSection}
+							newYearOfferPhase={offerPhase}
 						/>
 					) : (
 						<CatalogueOverview language={language} />

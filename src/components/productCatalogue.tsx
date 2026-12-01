@@ -7,28 +7,9 @@ import { translations, type LanguageCode } from '@/data/translations';
 import type { CatalogueBrand, CataloguePrice, CatalogueProduct } from '@/types/catalogue';
 import type { NewYearOfferPhase } from '@/utils/newYearOffer';
 import { WhatsAppOrderButton } from '@/components/whatsAppOrderButton';
+import { CatalogueFilterButtons, normalizeSearch, SearchIcon, type AlphabetRange } from '@/components/catalogueFilters';
 import { CatalogueNavigation } from '@/components/catalogueNavigation';
 import styles from './catalogue.module.css';
-
-const alphabetFilters = [
-	{ key: 'ag', label: 'A - G' },
-	{ key: 'hm', label: 'H - M' },
-	{ key: 'nz', label: 'N - Z' },
-] as const;
-
-const normalize = (value: string) =>
-	value
-		.toLocaleLowerCase()
-		.normalize('NFD')
-		.replace(/[\u0300-\u036f]/g, '')
-		.trim();
-
-const SearchIcon = () => (
-	<svg viewBox="0 0 24 24" aria-hidden="true">
-		<circle cx="10.8" cy="10.8" r="6.8" />
-		<path d="m16 16 4.5 4.5" />
-	</svg>
-);
 
 const ExpandIcon = () => (
 	<svg viewBox="0 0 24 24" aria-hidden="true">
@@ -87,7 +68,7 @@ export const ProductCatalogue = ({
 		);
 	};
 	const [query, setQuery] = useState('');
-	const [activeFilter, setActiveFilter] = useState('all');
+	const [activeFilter, setActiveFilter] = useState<AlphabetRange>('all');
 	const [currentPhoto, setCurrentPhoto] = useState(0);
 	const [isPhotoOpen, setIsPhotoOpen] = useState(false);
 	const searchRef = useRef<HTMLInputElement>(null);
@@ -96,7 +77,7 @@ export const ProductCatalogue = ({
 	const filteredProducts = products.filter(
 		(product) =>
 			(activeFilter === 'all' || product.group === activeFilter) &&
-			normalize(`${product.name} ${product.descriptions[language]}`).includes(normalize(query)),
+			normalizeSearch(`${product.name} ${product.descriptions[language]}`).includes(normalizeSearch(query)),
 	);
 	const selectedProduct = products[currentPhoto];
 	const photoAlt = (name: string) => copy.imageAlt.replace('{brand}', catalogue.name).replace('{product}', name);
@@ -202,23 +183,13 @@ export const ProductCatalogue = ({
 						</label>
 					</div>
 					<div className={styles.controls}>
-						<div className={styles.filters} role="group" aria-label={copy.filterLabel}>
-							<button type="button" aria-pressed={activeFilter === 'all'} onClick={() => setActiveFilter('all')}>
-								{copy.all}
-								<span>{total}</span>
-							</button>
-							{alphabetFilters.map((filter) => (
-								<button
-									type="button"
-									key={filter.key}
-									aria-pressed={activeFilter === filter.key}
-									onClick={() => setActiveFilter(filter.key)}
-									dir="ltr"
-								>
-									{filter.label}
-								</button>
-							))}
-						</div>
+						<CatalogueFilterButtons
+							value={activeFilter}
+							onChange={setActiveFilter}
+							label={copy.filterLabel}
+							allLabel={copy.all}
+							total={total}
+						/>
 						<p className={styles.hint}>
 							<ExpandIcon />
 							{copy.photoHint}

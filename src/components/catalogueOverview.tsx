@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { catalogues, catalogueCopy } from '@/data/catalogue';
 import { translations, type LanguageCode } from '@/data/translations';
+import { DuoOfferIntro } from '@/components/duoOfferIntro';
 import { CatalogueNavigation } from '@/components/catalogueNavigation';
 import styles from './catalogue.module.css';
 
@@ -25,6 +26,7 @@ export const CatalogueOverview = ({ language }: { language: LanguageCode }) => {
 						</div>
 					</div>
 					<CatalogueNavigation language={language} />
+					<DuoOfferIntro language={language} />
 					<div className={styles.collections}>
 						{Object.entries(catalogues).map(([key, catalogue]) => (
 							<Link className={styles.collectionCard} href={catalogue.path} key={key}>
