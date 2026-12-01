@@ -18,7 +18,6 @@ import { CatalogueOverview } from '@/components/catalogueOverview';
 import { NewYearCountdown, useNewYearOfferPhase } from '@/components/newYearCountdown';
 import { waHref } from '@/utils/whatsapp';
 import type { NewYearOfferPhase } from '@/utils/newYearOffer';
-import discountStyles from './heroDiscountRibbons.module.css';
 
 type TranslationTree = (typeof translations)[LanguageCode];
 
@@ -228,41 +227,54 @@ const Marquee = ({ t, phase }: PromotionProps) => {
 	);
 };
 
-const DiscountRibbon = ({ title, discount }: { title: string; discount: string }) => (
-	<div className={discountStyles.layer} aria-hidden="true">
-		<div className={discountStyles.ribbon}>
-			<div className={discountStyles.track}>
-				{[0, 1].map((group) => (
-					<div className={discountStyles.group} key={group}>
-						{Array.from({ length: 8 }, (_, index) => (
-							<span className={discountStyles.copy} key={index}>
-								<span dir="auto">{discount}</span>
-								<strong dir="auto">{title}</strong>
-							</span>
-						))}
-					</div>
-				))}
-			</div>
-		</div>
-	</div>
-);
+const newYearHeroPhotos = ['/assets/new-year-hero-aurora.webp', '/assets/new-year-hero-forest.webp'];
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
+const readReducedMotion = () => window.matchMedia(reducedMotionQuery).matches;
+
+const subscribeToReducedMotion = (onChange: () => void) => {
+	const preference = window.matchMedia(reducedMotionQuery);
+	preference.addEventListener('change', onChange);
+	return () => preference.removeEventListener('change', onChange);
+};
 
 const Hero = ({ t, phase }: PromotionProps) => {
 	const isOfferActive = phase === 'active';
+	const showNewYearPhotos = phase !== 'ended';
+	const [photoIndex, setPhotoIndex] = useState(0);
+	const [rotationEnabled, setRotationEnabled] = useState(true);
+	const reduceMotion = useSyncExternalStore(subscribeToReducedMotion, readReducedMotion, () => false);
+	const photos = showNewYearPhotos ? newYearHeroPhotos : ['/assets/discount-banner-background.png'];
+	const photoCopy = t.hero.photos;
+	const rotationLabel = rotationEnabled ? photoCopy.pause : photoCopy.play;
+
+	useEffect(() => {
+		if (!showNewYearPhotos || !rotationEnabled || reduceMotion) return;
+		const interval = window.setInterval(() => {
+			if (document.visibilityState === 'visible') {
+				setPhotoIndex((index) => (index + 1) % newYearHeroPhotos.length);
+			}
+		}, 8000);
+		return () => window.clearInterval(interval);
+	}, [showNewYearPhotos, rotationEnabled, reduceMotion]);
+
 	return (
-		<section className="hero hero-photo" id="accueil">
+		<section className={`hero hero-photo${showNewYearPhotos ? ' hero-photo-seasonal' : ''}`} id="accueil">
 			<div className="hero-photo-stage" aria-hidden="true">
-				<Image
-					fill
-					preload
-					sizes="100vw"
-					className="hero-photo-slide"
-					src="/assets/discount-banner-background.png"
-					alt=""
-				/>
+				{photos.map((photo, index) => (
+					<Image
+						key={photo}
+						fill
+						preload={index === 0}
+						loading={index === 0 ? undefined : 'eager'}
+						sizes="100vw"
+						className="hero-photo-slide"
+						data-selected={!showNewYearPhotos || index === photoIndex}
+						src={photo}
+						alt=""
+					/>
+				))}
 			</div>
 			<div className="hero-photo-shade" aria-hidden="true" />
-			{isOfferActive && <DiscountRibbon title={t.hero.countdown.title} discount={t.hero.ribbonDiscount} />}
 			<div className="hero-copy">
 				<div className="hero-kicker">
 					<bdi dir="ltr">{t.hero.eyebrow}</bdi>
@@ -279,6 +291,32 @@ const Hero = ({ t, phase }: PromotionProps) => {
 						<span>{isOfferActive ? t.hero.primaryCta : t.hero.secondaryCta}</span>
 					</a>
 				</div>
+				{showNewYearPhotos && (
+					<div className="hero-photo-controls" role="group" aria-label={photoCopy.label}>
+						{!reduceMotion && (
+							<button
+								type="button"
+								aria-label={rotationLabel}
+								onClick={() => setRotationEnabled((enabled) => !enabled)}
+							>
+								<span aria-hidden="true">{rotationEnabled ? 'Ⅱ' : '▶'}</span>
+							</button>
+						)}
+						{photos.map((photo, index) => (
+							<button
+								key={photo}
+								type="button"
+								className="hero-photo-selector"
+								aria-label={photoCopy.select.replace('{number}', String(index + 1))}
+								aria-pressed={index === photoIndex}
+								onClick={() => {
+									setPhotoIndex(index);
+									setRotationEnabled(false);
+								}}
+							/>
+						))}
+					</div>
+				)}
 			</div>
 		</section>
 	);

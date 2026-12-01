@@ -34,7 +34,12 @@ export const translations = {
 				'Expertise en boutique, authenticité garantie et conseils personnalisés pour choisir le produit adapté.',
 			primaryCta: 'Voir l’offre New Year',
 			secondaryCta: 'Voir le catalogue',
-			ribbonDiscount: 'JUSQU’À -34 %',
+			photos: {
+				label: 'Photos de l’offre New Year',
+				pause: 'Mettre le défilement des photos en pause',
+				play: 'Relancer le défilement des photos',
+				select: 'Afficher la photo {number}',
+			},
 			countdown: {
 				title: 'Offre New Year',
 				startsOn: 'Offre du 1er au 31 décembre inclus.',
@@ -156,7 +161,12 @@ export const translations = {
 			description: 'منتجات أصلية وإرشادات من فريقنا في المتجر لمساعدتك على اختيار ما يناسبك.',
 			primaryCta: 'اكتشف عرض رأس السنة',
 			secondaryCta: 'تصفح الكتالوج',
-			ribbonDiscount: 'خصم يصل إلى 34%',
+			photos: {
+				label: 'صور عرض رأس السنة',
+				pause: 'إيقاف عرض الصور مؤقتاً',
+				play: 'استئناف عرض الصور',
+				select: 'عرض الصورة {number}',
+			},
 			countdown: {
 				title: 'عرض رأس السنة',
 				startsOn: 'العرض من 1 إلى 31 ديسمبر، شاملًا اليوم الأخير.',
@@ -275,7 +285,12 @@ export const translations = {
 			description: 'In-store expertise, guaranteed authenticity, and personalized advice to choose the right product.',
 			primaryCta: 'View the New Year offer',
 			secondaryCta: 'Browse the catalogue',
-			ribbonDiscount: 'UP TO 34% OFF',
+			photos: {
+				label: 'New Year offer photos',
+				pause: 'Pause the photo slideshow',
+				play: 'Resume the photo slideshow',
+				select: 'Show photo {number}',
+			},
 			countdown: {
 				title: 'New Year Offer',
 				startsOn: 'Offer runs December 1 through 31.',
@@ -397,7 +412,12 @@ export const translations = {
 				'Asesoramiento en tienda, autenticidad garantizada y atención personalizada para elegir el producto adecuado.',
 			primaryCta: 'Ver la oferta de Año Nuevo',
 			secondaryCta: 'Ver el catálogo',
-			ribbonDiscount: 'HASTA UN 34 % DE DESCUENTO',
+			photos: {
+				label: 'Fotos de la oferta de Año Nuevo',
+				pause: 'Pausar la presentación de fotos',
+				play: 'Reanudar la presentación de fotos',
+				select: 'Ver foto {number}',
+			},
 			countdown: {
 				title: 'Oferta de Año Nuevo',
 				startsOn: 'Oferta del 1 al 31 de diciembre, ambos incluidos.',
