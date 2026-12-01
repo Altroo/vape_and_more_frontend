@@ -25,7 +25,7 @@ export const translations = {
 			contact: 'Contactez-nous',
 		},
 		tickerAge: 'PRODUITS RÉSERVÉS AUX +18',
-		tickerNewYear: 'PROFITEZ DE NOS OFFRES NEW YEAR ALLANT JUSQU’À -34 % !',
+		tickerNewYear: 'PROFITEZ DE NOS OFFRES NEW YEAR ALLANT JUSQU’À -45 % !',
 		tickerNewYearSchedule: 'OFFRE DU 1ER AU 31 DÉCEMBRE INCLUS',
 		hero: {
 			eyebrow: 'Vape & More',
@@ -153,7 +153,7 @@ export const translations = {
 			contact: 'تواصل معنا',
 		},
 		tickerAge: 'المنتجات مخصصة للبالغين بعمر 18 عاماً فأكثر',
-		tickerNewYear: 'استفد من عروض رأس السنة بخصومات تصل إلى 34%!',
+		tickerNewYear: 'استفد من عروض رأس السنة بخصومات تصل إلى 45%!',
 		tickerNewYearSchedule: 'العرض من 1 إلى 31 ديسمبر، شاملًا اليوم الأخير',
 		hero: {
 			eyebrow: 'Vape & More',
@@ -277,7 +277,7 @@ export const translations = {
 			contact: 'Contact',
 		},
 		tickerAge: '+18 PRODUCTS ONLY',
-		tickerNewYear: 'ENJOY OUR NEW YEAR OFFERS WITH UP TO 34% OFF!',
+		tickerNewYear: 'ENJOY OUR NEW YEAR OFFERS WITH UP TO 45% OFF!',
 		tickerNewYearSchedule: 'OFFER RUNS DECEMBER 1 THROUGH 31',
 		hero: {
 			eyebrow: 'Vape & More',
@@ -403,7 +403,7 @@ export const translations = {
 			contact: 'Contacto',
 		},
 		tickerAge: 'PRODUCTOS SOLO PARA +18',
-		tickerNewYear: '¡APROVECHA NUESTRAS OFERTAS DE AÑO NUEVO CON HASTA UN 34 % DE DESCUENTO!',
+		tickerNewYear: '¡APROVECHA NUESTRAS OFERTAS DE AÑO NUEVO CON HASTA UN 45 % DE DESCUENTO!',
 		tickerNewYearSchedule: 'OFERTA DEL 1 AL 31 DE DICIEMBRE, AMBOS INCLUIDOS',
 		hero: {
 			eyebrow: 'Vape & More',
