@@ -12,6 +12,7 @@ export type CatalogueProduct = {
 	id: string;
 	name: string;
 	accent: string;
+	outOfStock?: boolean;
 	group: 'ag' | 'hm' | 'nz';
 	descriptions: Record<LanguageCode, string>;
 };

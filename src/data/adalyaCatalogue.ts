@@ -184,6 +184,7 @@ export const adalyaProducts = [
 	{
 		id: 'love-66',
 		name: 'Love 66',
+		outOfStock: true,
 		accent: '#e391d1',
 		group: 'hm',
 		descriptions: {
@@ -208,6 +209,7 @@ export const adalyaProducts = [
 	{
 		id: 'mi-amor',
 		name: 'Mi Amor',
+		outOfStock: true,
 		accent: '#efa8b4',
 		group: 'hm',
 		descriptions: {
@@ -316,6 +318,7 @@ export const adalyaProducts = [
 	{
 		id: 'two-apple',
 		name: 'Two Apple',
+		outOfStock: true,
 		accent: '#afc976',
 		group: 'nz',
 		descriptions: {

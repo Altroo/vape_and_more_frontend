@@ -55,8 +55,9 @@ export const ProductCatalogue = ({
 			-{discountPercent} %
 		</span>
 	) : null;
-	const orderButton = (name: string) => {
-		const productName = `${catalogue.name} - ${name}`;
+	const orderButton = (product: CatalogueProduct) => {
+		if (product.outOfStock) return null;
+		const productName = `${catalogue.name} - ${product.name}`;
 		return (
 			<WhatsAppOrderButton
 				phone={phone}
@@ -80,7 +81,19 @@ export const ProductCatalogue = ({
 			normalizeSearch(`${product.name} ${product.descriptions[language]}`).includes(normalizeSearch(query)),
 	);
 	const selectedProduct = products[currentPhoto];
-	const photoAlt = (name: string) => copy.imageAlt.replace('{brand}', catalogue.name).replace('{product}', name);
+	const productPhoto = (product: CatalogueProduct, loading?: 'eager' | 'lazy') => (
+		<>
+			<Image
+				src={`/assets/catalogue/${catalogue.imageDirectory}/${product.id}.webp`}
+				alt={copy.imageAlt.replace('{brand}', catalogue.name).replace('{product}', product.name)}
+				width={1254}
+				height={1254}
+				loading={loading}
+				className={product.outOfStock ? styles.unavailablePhoto : undefined}
+			/>
+			{product.outOfStock ? <span className={styles.stockLabel}>{copy.outOfStock}</span> : promotionBadge}
+		</>
+	);
 	const resultStatus = copy.resultStatus
 		.replace('{count}', String(filteredProducts.length))
 		.replace('{total}', String(total));
@@ -209,21 +222,17 @@ export const ProductCatalogue = ({
 										<button
 											className={styles.photo}
 											type="button"
-											aria-label={copy.enlarge.replace('{product}', product.name)}
+											aria-label={[
+												copy.enlarge.replace('{product}', product.name),
+												product.outOfStock && copy.outOfStock,
+											]
+												.filter(Boolean)
+												.join('. ')}
 											onClick={() => openPhoto(productIndex)}
 										>
-											<Image
-												src={`/assets/catalogue/${catalogue.imageDirectory}/${product.id}.webp`}
-												alt={photoAlt(product.name)}
-												width={1254}
-												height={1254}
-												loading={index < 4 ? 'eager' : 'lazy'}
-											/>
-											{promotionBadge}
+											{productPhoto(product, index < 4 ? 'eager' : 'lazy')}
 											<span
-												className={
-													discountPercent ? `${styles.number} ${styles.numberWithDiscount}` : styles.number
-												}
+												className={discountPercent ? `${styles.number} ${styles.numberWithDiscount}` : styles.number}
 												aria-hidden="true"
 											>
 												{String(productIndex + 1).padStart(2, '0')}
@@ -241,7 +250,7 @@ export const ProductCatalogue = ({
 											</h3>
 											<p className={styles.description}>{product.descriptions[language]}</p>
 											{priceDisplay}
-											{orderButton(product.name)}
+											{orderButton(product)}
 										</div>
 									</article>
 								);
@@ -303,15 +312,7 @@ export const ProductCatalogue = ({
 							<path d="m6 6 12 12M6 18 18 6" />
 						</svg>
 					</button>
-					<div className={styles.dialogPhoto}>
-						<Image
-							src={`/assets/catalogue/${catalogue.imageDirectory}/${selectedProduct.id}.webp`}
-							alt={photoAlt(selectedProduct.name)}
-							width={1254}
-							height={1254}
-						/>
-						{promotionBadge}
-					</div>
+					<div className={styles.dialogPhoto}>{productPhoto(selectedProduct)}</div>
 					<div className={styles.dialogDetails}>
 						<p className={styles.eyebrow}>
 							<bdi dir="ltr">{catalogue.name}</bdi>
@@ -321,7 +322,7 @@ export const ProductCatalogue = ({
 						</h2>
 						<p className={styles.description}>{selectedProduct.descriptions[language]}</p>
 						{priceDisplay}
-						{orderButton(selectedProduct.name)}
+						{orderButton(selectedProduct)}
 						<span className={styles.dialogNumber}>
 							<bdi dir="ltr">
 								{String(currentPhoto + 1).padStart(2, '0')} / {total}

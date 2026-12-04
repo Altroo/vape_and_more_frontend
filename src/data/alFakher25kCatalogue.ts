@@ -28,6 +28,7 @@ export const alFakher25kProducts = [
 	{
 		id: 'cherry-fizz',
 		name: 'Cherry Fizz',
+		outOfStock: true,
 		accent: '#d2b2ed',
 		group: 'ag',
 		descriptions: {
@@ -76,6 +77,7 @@ export const alFakher25kProducts = [
 	{
 		id: 'lemon-lime-cherry-fizz',
 		name: 'Lemon Lime Cherry Fizz',
+		outOfStock: true,
 		accent: '#d2b2ed',
 		group: 'hm',
 		descriptions: {
