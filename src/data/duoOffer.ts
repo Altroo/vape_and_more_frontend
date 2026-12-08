@@ -1,7 +1,8 @@
 import type { LanguageCode } from '@/data/translations';
 
 export const duoPath = '/catalogue/duo-8k';
-export const duoPrice = '200 DH';
+export const duoPriceAmount = 180;
+export const duoPrice = `${duoPriceAmount} DH`;
 
 export const duoCopy = {
 	fr: {
