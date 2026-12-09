@@ -28,7 +28,7 @@ export const translations = {
 		},
 		tickerAge: 'PRODUITS RÉSERVÉS AUX +18',
 		tickerDuoOffer: `Profitez de notre offre duo : deux vapes 8K pour seulement ${duoPrice} !`,
-		tickerNewYear: 'PROFITEZ DE NOS OFFRES NEW YEAR ALLANT JUSQU’À -45 % !',
+		tickerNewYear: 'PROFITEZ DE NOS OFFRES NEW YEAR ALLANT JUSQU’À -50 % !',
 		tickerNewYearSchedule: 'OFFRE DU 1ER AU 31 DÉCEMBRE INCLUS',
 		hero: {
 			eyebrow: 'Vape & More',
@@ -158,7 +158,7 @@ export const translations = {
 		},
 		tickerAge: 'المنتجات مخصصة للبالغين بعمر 18 عاماً فأكثر',
 		tickerDuoOffer: `استفد من عرضنا الثنائي: جهازا فيب 8K مقابل ${duoPriceAmount} درهم فقط!`,
-		tickerNewYear: 'استفد من عروض رأس السنة بخصومات تصل إلى 45%!',
+		tickerNewYear: 'استفد من عروض رأس السنة بخصومات تصل إلى 50%!',
 		tickerNewYearSchedule: 'العرض من 1 إلى 31 ديسمبر، شاملًا اليوم الأخير',
 		hero: {
 			eyebrow: 'Vape & More',
@@ -284,7 +284,7 @@ export const translations = {
 		},
 		tickerAge: '+18 PRODUCTS ONLY',
 		tickerDuoOffer: `Enjoy our duo offer: two 8K vapes for only ${duoPrice}!`,
-		tickerNewYear: 'ENJOY OUR NEW YEAR OFFERS WITH UP TO 45% OFF!',
+		tickerNewYear: 'ENJOY OUR NEW YEAR OFFERS WITH UP TO 50% OFF!',
 		tickerNewYearSchedule: 'OFFER RUNS DECEMBER 1 THROUGH 31',
 		hero: {
 			eyebrow: 'Vape & More',
@@ -412,7 +412,7 @@ export const translations = {
 		},
 		tickerAge: 'PRODUCTOS SOLO PARA +18',
 		tickerDuoOffer: `¡Aprovecha nuestra oferta dúo: dos vapeadores 8K por solo ${duoPrice}!`,
-		tickerNewYear: '¡APROVECHA NUESTRAS OFERTAS DE AÑO NUEVO CON HASTA UN 45 % DE DESCUENTO!',
+		tickerNewYear: '¡APROVECHA NUESTRAS OFERTAS DE AÑO NUEVO CON HASTA UN 50 % DE DESCUENTO!',
 		tickerNewYearSchedule: 'OFERTA DEL 1 AL 31 DE DICIEMBRE, AMBOS INCLUIDOS',
 		hero: {
 			eyebrow: 'Vape & More',
